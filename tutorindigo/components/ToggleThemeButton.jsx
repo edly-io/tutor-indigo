@@ -1,7 +1,6 @@
 
 const ToggleThemeButton = () => {
   const intl = useIntl();
-  const [isDarkThemeEnabled, setIsDarkThemeEnabled] = useState(false);
 
   const themeCookie = 'selected-paragon-theme-variant';
   const themeCookieExpiry = 90; // days
@@ -40,11 +39,9 @@ const ToggleThemeButton = () => {
 
     if (getCookie(themeCookie) === 'dark') {
       document.documentElement.setAttribute('data-paragon-theme-variant', 'light');
-      setIsDarkThemeEnabled(false);
       theme = 'light';
     } else {
       document.documentElement.setAttribute('data-paragon-theme-variant', 'dark');
-      setIsDarkThemeEnabled(true);
       theme = 'dark';
     }
 
@@ -96,11 +93,11 @@ const ToggleThemeButton = () => {
             onChange={onToggleTheme}
             onKeyUp={handleKeyUp}
             type="checkbox"
+            role="switch"
             title={intl.formatMessage(messages["header.user.theme"])}
           />
           <span className="slider round" />
-          <span id="theme-label" className="sr-only">{`Switch to ${isDarkThemeEnabled ? "Light" : "Dark"
-            } Mode`}</span>
+          <span id="theme-label" className="sr-only">Dark mode</span>
         </label>
       </div>
       <div className="dark-theme-icon">
