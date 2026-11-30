@@ -393,3 +393,20 @@ body.indigo-dark-theme {
         }
     }
 }
+
+header.global-header {
+    .toggle-user-dropdown:focus-visible {
+        outline: 2px auto -webkit-focus-ring-color;
+        outline-offset: 2px;
+    }
+
+    .nav-links .secondary {
+        .dropdown-user-menu .dropdown-item a {
+            &:focus,
+            &:focus-visible {
+                outline: 2px auto -webkit-focus-ring-color;
+                outline-offset: -2px;
+            }
+        }
+    }
+}

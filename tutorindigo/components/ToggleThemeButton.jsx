@@ -96,6 +96,7 @@ const ToggleThemeButton = () => {
             onChange={onToggleTheme}
             onKeyUp={handleKeyUp}
             type="checkbox"
+            role="switch"
             title={intl.formatMessage(messages["header.user.theme"])}
           />
           <span className="slider round" />
