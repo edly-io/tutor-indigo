@@ -429,34 +429,24 @@ for mfe in indigo_styled_mfes:
         """,
             )
         )
-        PLUGIN_SLOTS.add_items(
-            [
-                (
-                    # Hide the default mobile header as it only shows logo
-                    mfe,
-                    "mobile_header_slot",
-                    """
-                {
-                    op: PLUGIN_OPERATIONS.Hide,
-                    widgetId: 'default_contents',
-                }
-                """,
-                ),
-                (
-                    mfe,
-                    "mobile_header_slot",
-                    """
+        # Keep the default mobile header (logo, hamburger and the user menu with
+        # profile, account and logout). Home goes into the hamburger menu.
+        PLUGIN_SLOTS.add_item(
+            (
+                mfe,
+                "mobile_main_menu_slot",
+                """
                 {
                     op: PLUGIN_OPERATIONS.Insert,
                     widget: {
-                        id: 'theme_switch_button',
+                        id: 'home_nav_link',
                         type: DIRECT_PLUGIN,
-                        RenderWidget: MobileViewHeader,
+                        priority: 1,
+                        RenderWidget: HomeNavLink,
                     },
                 },
-                """,
-                ),
-            ]
+        """,
+            )
         )
 
 PLUGIN_SLOTS.add_items(
